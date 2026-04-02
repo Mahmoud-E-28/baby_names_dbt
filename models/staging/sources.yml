@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: raw_baby_names
+    schema: main
+    tables:
+      - name: names
+        meta:
+          external_location: "read_csv_auto('raw_data/names.csv', strict_mode=false, ignore_errors=true)"
+      - name: regions
+        meta:
+          external_location: "read_csv_auto('raw_data/regions.csv', strict_mode=false, ignore_errors=true)"

@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: dim_regions
+    description: "Dimension table for US geographical regions"
+    columns:
+      - name: state_abbr
+        description: "State abbreviation"
+        tests:
+          - unique
+          - not_null
+      - name: region_name
+        description: "Geographical region of the state"
+
+  - name: fct_baby_names
+    description: "Fact table for baby names registration by state, year, and gender"
+    columns:
+      - name: state_abbr
+        description: "State abbreviation where the baby was born"
+        tests:
+          - relationships:
+              to: ref('dim_regions')
+              field: state_abbr
+      - name: baby_name
+        description: "Name given to the baby"
+        tests:
+          - not_null
+      - name: total_births
+        description: "Total number of babies given this name in the specified state, year, and gender"
+        tests:
+          - not_null
+      - name: gender
+        description: "Gender of the baby at birth"
+        tests:
+          - accepted_values:
+              values: ['M', 'F']
+      - name: birth_year
+        description: "Year of birth"
