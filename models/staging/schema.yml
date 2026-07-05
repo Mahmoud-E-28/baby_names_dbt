@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: stg_names
+    description: "Staging model cleaning raw baby names data"
+    columns:
+      - name: state_abbr
+        tests:
+          - not_null
+      - name: gender
+        tests:
+          - accepted_values:
+              values: ['M', 'F']
+      - name: birth_year
+        tests:
+          - not_null
+      - name: baby_name
+        tests:
+          - not_null
+      - name: total_births
+        tests:
+          - not_null
+
+  - name: stg_regions
+    description: "Staging model cleaning raw regions mapping data"
+    columns:
+      - name: state_abbr
+        tests:
+          - unique
+          - not_null
+      - name: region_name
+        tests:
+          - not_null
